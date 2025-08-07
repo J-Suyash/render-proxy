@@ -1,0 +1,17 @@
+# render.yaml (optional convenience for Render dashboard-less setup)
+services:
+  - type: web
+    name: render-ws-tcp-proxy
+    env: node
+    plan: free
+    buildCommand: 'bun install'
+    startCommand: 'bun start'
+    healthCheckPath: '/'
+    envVars:
+      - key: AUTH_TOKEN
+        value: 'UnsecuredTokenLmao#1'
+      - key: IDLE_TIMEOUT_MS
+        value: '600000'
+      # Optional allowlist to avoid open proxy abuse:
+      # - key: ALLOWLIST
+      #   value: 'example.com:22,redis.example.com:6379'
